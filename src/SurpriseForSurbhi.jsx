@@ -278,59 +278,70 @@ export default function SurpriseForSurbhi() {
         </GlassCard>
       </div>
 
-      {/* Letter Modal */}
-      <AnimatePresence>
-        {openLetter && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4"
+      {/* Letter Modal (fixed for mobile scroll + top-right close button) */}
+<AnimatePresence>
+  {openLetter && (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-3 overflow-y-auto"
+      onClick={() => setOpenLetter(false)}
+    >
+      <motion.div
+        initial={{ y: 30, scale: 0.98, opacity: 0 }}
+        animate={{ y: 0, scale: 1, opacity: 1 }}
+        exit={{ y: 20, opacity: 0 }}
+        transition={{ type: 'spring', stiffness: 140, damping: 18 }}
+        className="w-full max-w-2xl my-8 relative"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <GlassCard className="p-6 sm:p-8 max-h-[80vh] overflow-y-auto relative">
+          {/* Top-right close icon */}
+          <button
+            className="absolute top-4 right-4 text-white/80 hover:text-white transition"
             onClick={() => setOpenLetter(false)}
           >
-            <motion.div
-              initial={{ y: 30, scale: 0.98, opacity: 0 }}
-              animate={{ y: 0, scale: 1, opacity: 1 }}
-              exit={{ y: 20, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 140, damping: 18 }}
-              className="max-w-2xl w-full"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <GlassCard className="p-6 sm:p-8">
-                <h3 className="text-2xl sm:text-3xl font-extrabold mb-4 flex items-center gap-2">
-                  <MailOpen className="w-6 h-6" /> A Letter for {CONFIG.FRIEND_NAME}
-                </h3>
-                <p className="leading-relaxed whitespace-pre-wrap text-base sm:text-lg opacity-95">
-                  {CONFIG.LETTER}
-                </p>
-                <div className="mt-6 flex justify-end">
-                  <button
-                    className="px-4 py-2 rounded-xl bg-white/20 hover:bg-white/30"
-                    onClick={() => setOpenLetter(false)}
-                  >
-                    Close
-                  </button>
-                </div>
-              </GlassCard>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            ✖
+          </button>
 
-      {/* Footer with glowing heart */}
-      <div className="pb-8 text-center opacity-80 text-sm">
-        Made with 💖 by {CONFIG.YOUR_NAME}
-        <motion.div
-          animate={{ scale: [1, 1.3, 1], opacity: [0.7, 1, 0.7] }}
-          transition={{ duration: 1.6, repeat: Infinity }}
-          className="text-pink-400 text-2xl mt-2"
-        >
-          ❤
-        </motion.div>
-        <p className="text-center mt-4 opacity-80 text-sm italic">
-          “You’ll never really know how much you mean to me, Surbhi.” 💌
-        </p>
-      </div>
+          <h3 className="text-2xl sm:text-3xl font-extrabold mb-4 flex items-center gap-2">
+            <MailOpen className="w-6 h-6" /> A Letter for {CONFIG.FRIEND_NAME}
+          </h3>
+
+          <p className="leading-relaxed whitespace-pre-wrap text-base sm:text-lg opacity-95 mb-8">
+            {CONFIG.LETTER}
+          </p>
+
+          {/* Sticky Close Button */}
+          <div className="flex justify-end sticky bottom-0 bg-transparent pt-3">
+            <button
+              className="px-4 py-2 rounded-xl bg-white/20 hover:bg-white/30 transition"
+              onClick={() => setOpenLetter(false)}
+            >
+              Close
+            </button>
+          </div>
+        </GlassCard>
+      </motion.div>
     </motion.div>
-  );
+  )}
+</AnimatePresence>
+
+{/* Footer with glowing heart */}
+<div className="pb-8 text-center opacity-80 text-sm">
+  Made with 💖 by {CONFIG.YOUR_NAME}
+  <motion.div
+    animate={{ scale: [1, 1.3, 1], opacity: [0.7, 1, 0.7] }}
+    transition={{ duration: 1.6, repeat: Infinity }}
+    className="text-pink-400 text-2xl mt-2"
+  >
+    ❤
+  </motion.div>
+  <p className="text-center mt-4 opacity-80 text-sm italic">
+    “You’ll never really know how much you mean to me, {CONFIG.FRIEND_NAME}.” 💌
+  </p>
+</div>
+</motion.div>
+);
 }
